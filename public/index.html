@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Token — Universal Accessibility Preferences</title>
+  <meta name="description" content="A universal accessibility preferences registry. Set your preferences once, and every participating website adapts to you.">
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CEW13D1C3S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CEW13D1C3S');
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <a href="/" class="logo" aria-label="Accessibility Token home"><img src="/assets/a11ytoken-logo.svg" alt="" width="40" height="40" style="vertical-align:middle; margin-right:8px;">Accessibility Token</a>
+      <nav aria-label="Main navigation">
+        <a href="/login.html">Sign In</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#for-developers">Developers</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <!-- Hero -->
+      <section class="hero">
+        <img src="/assets/a11ytoken-logo.svg" alt="Accessibility Token logo" width="350" height="350" style="display:block; margin:0 auto 24px;">
+        <h1>Your Accessibility Preferences,<br>Everywhere You Go</h1>
+        <p>
+          Set your accessibility needs once. Every participating OS, website,
+          &amp; app automatically adapts to how you interact with the web.
+          Like <a href="https://gravatar.com">Gravatar</a>, but for accessibility.
+        </p>
+        <a href="/login.html" class="btn btn-primary">Get Started — It's Free</a>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works">
+        <h2 class="text-center" style="font-size:1.5rem; margin-bottom:8px;">How It Works</h2>
+        <p class="text-center text-muted">3 simple steps to accessibility everywhere</p>
+
+        <div class="steps">
+          <div class="step card">
+            <div class="step-number" aria-hidden="true">1</div>
+            <h3>Sign In with Email</h3>
+            <p>Enter your email and click the magic link we send you. No passwords to remember.</p>
+          </div>
+
+          <div class="step card">
+            <div class="step-number" aria-hidden="true">2</div>
+            <h3>Set Your Preferences</h3>
+            <p>Toggle the accessibility settings that matter to you — organized by WCAG principles.</p>
+          </div>
+
+          <div class="step card">
+            <div class="step-number" aria-hidden="true">3</div>
+            <h3>Websites Adapt to You</h3>
+            <p>Participating experiences look up your preferences by your hashed email and adjust their UI.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- WCAG Categories -->
+      <section id="wcag-categories" aria-labelledby="wcag-heading" style="margin-top:48px;">
+        <h2 id="wcag-heading" class="text-center" style="font-size:1.5rem; margin-bottom:24px;">WCAG-Aligned Preference Categories</h2>
+
+        <div class="steps">
+          <div class="card">
+            <h3>Perceivable</h3>
+            <p>Text size, high contrast, color blind modes, captions, dyslexia-friendly fonts, and more.</p>
+          </div>
+          <div class="card">
+            <h3>Operable</h3>
+            <p>Reduced motion, keyboard navigation, larger click targets, disable autoplay, extended timeouts.</p>
+          </div>
+          <div class="card">
+            <h3>Understandable</h3>
+            <p>Simplified language, input assistance, reading guides, abbreviation expansion.</p>
+          </div>
+          <div class="card">
+            <h3>Robust</h3>
+            <p>Screen reader optimization, WCAG conformance level, semantic structure, ARIA enhancements.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- For Developers -->
+      <section id="for-developers" class="card" style="margin-top:48px;">
+        <h2 style="font-size:1.25rem; margin-bottom:16px;">For Developers: Integrate in Minutes</h2>
+        <p style="margin-bottom:16px;">
+          <a href="https://github.com/BLAKE3-team/BLAKE3">Hash your user's email with BLAKE3</a>, then make a single GET request to retrieve their
+          accessibility preferences. No API key required for lookups.
+        </p>
+
+        <div class="code-block" role="region" aria-label="Developer integration code example">
+<pre><code>// 1. Hash the user's email with BLAKE3
+const hash = blake3(user.email.toLowerCase().trim());
+
+// 2. Fetch their accessibility preferences
+const resp = await fetch(
+  `https://a11ytoken.com/api/v1/lookup/${hash}`
+);
+const { preferences } = await resp.json();
+
+// 3. Apply preferences to your UI
+if (preferences.operable.reducedMotion) {
+  document.documentElement.style.setProperty(
+    '--transition-duration', '0s'
+  );
+}
+if (preferences.perceivable.highContrast) {
+  document.body.classList.add('high-contrast');
+}</code></pre>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Accessibility Token — Making the web accessible for everyone.</p>
+    </div>
+  </footer>
+</body>
+</html>

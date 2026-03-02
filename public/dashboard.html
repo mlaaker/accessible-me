@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Accessibility Token</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CEW13D1C3S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CEW13D1C3S');
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <a href="/" class="logo" aria-label="Accessibility Token home"><img src="/assets/a11ytoken-logo.svg" alt="" width="40" height="40" style="vertical-align:middle; margin-right:8px;">Accessibility Token</a>
+      <nav aria-label="Main navigation">
+        <button id="logout-btn" class="btn btn-outline" style="padding:6px 14px; font-size:0.875rem;">
+          Sign Out
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+
+      <!-- Loading State -->
+      <div id="loading" aria-live="polite" style="text-align:center; padding:64px 0;">
+        <p>Loading your preferences...</p>
+      </div>
+
+      <!-- Live region for screen reader announcements -->
+      <div id="sr-announce" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+      <!-- Dashboard Content (hidden until loaded) -->
+      <div id="dashboard" class="hidden">
+
+        <!-- Profile Header -->
+        <section style="margin-bottom:32px;">
+          <h1 style="font-size:1.5rem; margin-bottom:4px;">Accessibility preferences associated with <span id="user-email-display"></span></h1>
+        </section>
+
+        <!-- Status Messages -->
+        <div id="save-alert" class="alert alert-success hidden" role="status" tabindex="-1">
+          Preferences saved successfully!
+        </div>
+
+        <!-- Preferences Form -->
+        <form id="prefs-form">
+
+          <!-- ============ PERCEIVABLE ============ -->
+          <section class="pref-section card">
+            <h2>Perceivable</h2>
+            <p class="pref-section-desc">How content is presented to you — text, colors, media, and visual adjustments.</p>
+
+            <!-- Text Size Multiplier (select) -->
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-textSizeMultiplier"><strong>Text Size</strong></label>
+                <span id="desc-textSize">Scale text larger for easier reading</span>
+              </div>
+              <select id="pref-textSizeMultiplier" aria-describedby="desc-textSize" style="width:auto; padding:6px 10px; min-height:44px; border:2px solid var(--color-border); border-radius:var(--radius);">
+                <option value="1">Default (1x)</option>
+                <option value="1.25">Large (1.25x)</option>
+                <option value="1.5">Extra Large (1.5x)</option>
+                <option value="2">Maximum (2x)</option>
+              </select>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-highContrast"><strong>High Contrast</strong></label>
+                <span id="desc-highContrast">Increase color contrast for better visibility</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-highContrast" aria-describedby="desc-highContrast">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <!-- Color Blind Mode (select) -->
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-colorBlindMode"><strong>Color Blind Mode</strong></label>
+                <span id="desc-colorBlind">Adjust colors for color vision deficiency</span>
+              </div>
+              <select id="pref-colorBlindMode" aria-describedby="desc-colorBlind" style="width:auto; padding:6px 10px; min-height:44px; border:2px solid var(--color-border); border-radius:var(--radius);">
+                <option value="none">None</option>
+                <option value="deuteranopia">Deuteranopia (red-green)</option>
+                <option value="protanopia">Protanopia (red-green)</option>
+                <option value="tritanopia">Tritanopia (blue-yellow)</option>
+                <option value="achromatopsia">Achromatopsia (total)</option>
+              </select>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-captionsEnabled"><strong>Captions Enabled</strong></label>
+                <span id="desc-captions">Show captions and subtitles on video content</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-captionsEnabled" aria-describedby="desc-captions">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-audioDescriptions"><strong>Audio Descriptions</strong></label>
+                <span id="desc-audioDesc">Enable audio descriptions for visual content</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-audioDescriptions" aria-describedby="desc-audioDesc">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-dyslexiaFont"><strong>Dyslexia-Friendly Font</strong></label>
+                <span id="desc-dyslexia">Use a font designed for easier reading with dyslexia</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-dyslexiaFont" aria-describedby="desc-dyslexia">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-reduceTransparency"><strong>Reduce Transparency</strong></label>
+                <span id="desc-transparency">Use solid backgrounds instead of transparent overlays</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-reduceTransparency" aria-describedby="desc-transparency">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- ============ OPERABLE ============ -->
+          <section class="pref-section card">
+            <h2>Operable</h2>
+            <p class="pref-section-desc">How you interact with content — motion, navigation, timing, and input methods.</p>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-reducedMotion"><strong>Reduced Motion</strong></label>
+                <span id="desc-reducedMotion">Minimize animations, transitions, and parallax effects</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-reducedMotion" aria-describedby="desc-reducedMotion">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-keyboardNavigation"><strong>Keyboard Navigation</strong></label>
+                <span id="desc-keyboard">Enhanced focus indicators and keyboard shortcuts</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-keyboardNavigation" aria-describedby="desc-keyboard">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-largeClickTargets"><strong>Large Click Targets</strong></label>
+                <span id="desc-clickTargets">Increase the size of buttons, links, and interactive areas</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-largeClickTargets" aria-describedby="desc-clickTargets">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-disableAutoplay"><strong>Disable Autoplay</strong></label>
+                <span id="desc-autoplay">Prevent videos and audio from playing automatically</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-disableAutoplay" aria-describedby="desc-autoplay">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <!-- Focus Highlight Style (select) -->
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-focusHighlightStyle"><strong>Focus Highlight Style</strong></label>
+                <span id="desc-focusStyle">How prominently focused elements are highlighted</span>
+              </div>
+              <select id="pref-focusHighlightStyle" aria-describedby="desc-focusStyle" style="width:auto; padding:6px 10px; min-height:44px; border:2px solid var(--color-border); border-radius:var(--radius);">
+                <option value="default">Default</option>
+                <option value="subtle">Subtle</option>
+                <option value="prominent">Prominent</option>
+              </select>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-extendedTimeouts"><strong>Extended Timeouts</strong></label>
+                <span id="desc-timeouts">Allow more time for timed interactions and alerts</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-extendedTimeouts" aria-describedby="desc-timeouts">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-disableParallax"><strong>Disable Parallax</strong></label>
+                <span id="desc-parallax">Remove parallax scrolling effects</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-disableParallax" aria-describedby="desc-parallax">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- ============ UNDERSTANDABLE ============ -->
+          <section class="pref-section card">
+            <h2>Understandable</h2>
+            <p class="pref-section-desc">How content is communicated — language, guidance, and error prevention.</p>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-simplifiedLanguage"><strong>Simplified Language</strong></label>
+                <span id="desc-simpleLang">Prefer plain language and shorter sentences</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-simplifiedLanguage" aria-describedby="desc-simpleLang">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-inputAssistance"><strong>Input Assistance</strong></label>
+                <span id="desc-inputAssist">Show helpful suggestions and auto-corrections in forms</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-inputAssistance" aria-describedby="desc-inputAssist">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-readingGuide"><strong>Reading Guide</strong></label>
+                <span id="desc-readingGuide">Highlight the current line or reading area</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-readingGuide" aria-describedby="desc-readingGuide">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-expandAbbreviations"><strong>Expand Abbreviations</strong></label>
+                <span id="desc-abbrevs">Show full text for abbreviations and acronyms</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-expandAbbreviations" aria-describedby="desc-abbrevs">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-consistentNavigation"><strong>Consistent Navigation</strong></label>
+                <span id="desc-consistentNav">Enforce predictable menu and navigation structure</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-consistentNavigation" aria-describedby="desc-consistentNav">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-errorPrevention"><strong>Error Prevention</strong></label>
+                <span id="desc-errorPrev">Confirm before destructive actions and provide undo</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-errorPrevention" aria-describedby="desc-errorPrev">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- ============ ROBUST ============ -->
+          <section class="pref-section card">
+            <h2>Robust</h2>
+            <p class="pref-section-desc">Compatibility with assistive technologies and technical standards.</p>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-screenReaderOptimized"><strong>Screen Reader Optimized</strong></label>
+                <span id="desc-screenReader">Optimize page structure and labels for screen readers</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-screenReaderOptimized" aria-describedby="desc-screenReader">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <!-- WCAG Level (select) -->
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-wcagLevel"><strong>WCAG Conformance Level</strong></label>
+                <span id="desc-wcagLevel">Your preferred minimum WCAG compliance level</span>
+              </div>
+              <select id="pref-wcagLevel" aria-describedby="desc-wcagLevel" style="width:auto; padding:6px 10px; min-height:44px; border:2px solid var(--color-border); border-radius:var(--radius);">
+                <option value="A">Level A (minimum)</option>
+                <option value="AA">Level AA (recommended)</option>
+                <option value="AAA">Level AAA (highest)</option>
+              </select>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-semanticStructure"><strong>Semantic Structure</strong></label>
+                <span id="desc-semantic">Prefer properly structured headings and landmarks</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-semanticStructure" aria-describedby="desc-semantic">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-ariaEnhanced"><strong>ARIA Enhanced</strong></label>
+                <span id="desc-aria">Use enhanced ARIA attributes for richer assistive tech support</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-ariaEnhanced" aria-describedby="desc-aria">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-label">
+                <label for="pref-skipLinks"><strong>Skip Links</strong></label>
+                <span id="desc-skipLinks">Show visible "skip to content" navigation links</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pref-skipLinks" aria-describedby="desc-skipLinks">
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Save Button -->
+          <div style="text-align:center; padding:24px 0;">
+            <button type="submit" class="btn btn-primary" id="save-btn" style="min-width:200px;">
+              Save Preferences
+            </button>
+          </div>
+
+        </form>
+
+        <!-- Private Identifier (for developers to look up) -->
+        <section class="card" style="margin-top:24px; background:transparent; box-shadow:none;">
+          <h2 style="font-size:1rem; margin-bottom:8px;"><span id="user-email-hash-label"></span> private identifier</h2>
+          <p class="text-muted" style="font-size:0.8125rem; margin-bottom:8px;">
+            Developers convert this email address (when you use this email in their products) to this private <a href="https://github.com/BLAKE3-team/BLAKE3">BLAKE3 hash</a> so their apps can look up your preferences and apply them without you needing to set these same settings in each experience.
+          </p>
+          <div class="hash-display" id="user-hash" aria-label="Your BLAKE3 hash" style="background:#fff;"></div>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="copy-btn" id="copy-hash-btn" aria-label="Copy private identifier to clipboard">
+              Copy my private identifier
+            </button>
+            <button class="copy-btn" id="copy-url-btn" aria-label="Preview what developers see (opens in new tab)">
+              Preview what developers see
+              <span class="sr-only">(opens in new tab)</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Accessibility Token — Making the web accessible for everyone.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // Dashboard Client-Side Logic
+    // ============================================================
+
+    const API_BASE = '/api/v1';
+    let currentPreferences = null;
+    let userProfile = null;
+
+    // -- Screen reader announcement helper --
+    function announce(message) {
+      const region = document.getElementById('sr-announce');
+      region.textContent = '';
+      // Brief delay ensures screen readers pick up the change
+      setTimeout(() => { region.textContent = message; }, 50);
+    }
+
+    // -- Helper: API call with auth --
+    async function apiCall(path, options = {}) {
+      const resp = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          ...options.headers,
+        },
+      });
+
+      if (resp.status === 401) {
+        // Session expired — redirect to login
+        window.location.href = '/login.html?error=expired_token';
+        return null;
+      }
+
+      return resp;
+    }
+
+    // -- Load profile and preferences on page load --
+    async function loadDashboard() {
+      try {
+        const [profileResp, prefsResp] = await Promise.all([
+          apiCall('/profile'),
+          apiCall('/preferences'),
+        ]);
+
+        if (!profileResp || !prefsResp) return;
+
+        userProfile = await profileResp.json();
+        const prefsData = await prefsResp.json();
+        currentPreferences = prefsData.preferences;
+
+        // Display profile info
+        document.getElementById('user-email-display').textContent = userProfile.email;
+        document.getElementById('user-email-hash-label').textContent = userProfile.email;
+        document.getElementById('user-hash').textContent = userProfile.blake3Hash;
+
+        // Populate form fields from preferences
+        populateForm(currentPreferences);
+
+        // Show dashboard, hide loading
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+
+      } catch (err) {
+        console.error('Failed to load dashboard:', err);
+        document.getElementById('loading').innerHTML =
+          '<p style="color:var(--color-error);">Failed to load your preferences. Please try <a href="/login.html">signing in again</a>.</p>';
+      }
+    }
+
+    // -- Populate form from preferences object --
+    function populateForm(prefs) {
+      // Perceivable
+      setSelect('pref-textSizeMultiplier', prefs.perceivable.textSizeMultiplier);
+      setToggle('pref-highContrast', prefs.perceivable.highContrast);
+      setSelect('pref-colorBlindMode', prefs.perceivable.colorBlindMode);
+      setToggle('pref-captionsEnabled', prefs.perceivable.captionsEnabled);
+      setToggle('pref-audioDescriptions', prefs.perceivable.audioDescriptions);
+      setToggle('pref-dyslexiaFont', prefs.perceivable.dyslexiaFont);
+      setToggle('pref-reduceTransparency', prefs.perceivable.reduceTransparency);
+
+      // Operable
+      setToggle('pref-reducedMotion', prefs.operable.reducedMotion);
+      setToggle('pref-keyboardNavigation', prefs.operable.keyboardNavigation);
+      setToggle('pref-largeClickTargets', prefs.operable.largeClickTargets);
+      setToggle('pref-disableAutoplay', prefs.operable.disableAutoplay);
+      setSelect('pref-focusHighlightStyle', prefs.operable.focusHighlightStyle);
+      setToggle('pref-extendedTimeouts', prefs.operable.extendedTimeouts);
+      setToggle('pref-disableParallax', prefs.operable.disableParallax);
+
+      // Understandable
+      setToggle('pref-simplifiedLanguage', prefs.understandable.simplifiedLanguage);
+      setToggle('pref-inputAssistance', prefs.understandable.inputAssistance);
+      setToggle('pref-readingGuide', prefs.understandable.readingGuide);
+      setToggle('pref-expandAbbreviations', prefs.understandable.expandAbbreviations);
+      setToggle('pref-consistentNavigation', prefs.understandable.consistentNavigation);
+      setToggle('pref-errorPrevention', prefs.understandable.errorPrevention);
+
+      // Robust
+      setToggle('pref-screenReaderOptimized', prefs.robust.screenReaderOptimized);
+      setSelect('pref-wcagLevel', prefs.robust.wcagLevel);
+      setToggle('pref-semanticStructure', prefs.robust.semanticStructure);
+      setToggle('pref-ariaEnhanced', prefs.robust.ariaEnhanced);
+      setToggle('pref-skipLinks', prefs.robust.skipLinks);
+    }
+
+    function setToggle(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.checked = !!value;
+    }
+
+    function setSelect(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.value = String(value);
+    }
+
+    function getToggle(id) {
+      const el = document.getElementById(id);
+      return el ? el.checked : false;
+    }
+
+    function getSelect(id) {
+      const el = document.getElementById(id);
+      return el ? el.value : '';
+    }
+
+    // -- Collect form values into preferences object --
+    function collectPreferences() {
+      return {
+        schemaVersion: '1.0',
+        perceivable: {
+          textSizeMultiplier: parseFloat(getSelect('pref-textSizeMultiplier')),
+          highContrast: getToggle('pref-highContrast'),
+          colorBlindMode: getSelect('pref-colorBlindMode'),
+          captionsEnabled: getToggle('pref-captionsEnabled'),
+          audioDescriptions: getToggle('pref-audioDescriptions'),
+          dyslexiaFont: getToggle('pref-dyslexiaFont'),
+          reduceTransparency: getToggle('pref-reduceTransparency'),
+        },
+        operable: {
+          reducedMotion: getToggle('pref-reducedMotion'),
+          keyboardNavigation: getToggle('pref-keyboardNavigation'),
+          largeClickTargets: getToggle('pref-largeClickTargets'),
+          disableAutoplay: getToggle('pref-disableAutoplay'),
+          focusHighlightStyle: getSelect('pref-focusHighlightStyle'),
+          extendedTimeouts: getToggle('pref-extendedTimeouts'),
+          disableParallax: getToggle('pref-disableParallax'),
+        },
+        understandable: {
+          simplifiedLanguage: getToggle('pref-simplifiedLanguage'),
+          inputAssistance: getToggle('pref-inputAssistance'),
+          readingGuide: getToggle('pref-readingGuide'),
+          expandAbbreviations: getToggle('pref-expandAbbreviations'),
+          consistentNavigation: getToggle('pref-consistentNavigation'),
+          errorPrevention: getToggle('pref-errorPrevention'),
+        },
+        robust: {
+          screenReaderOptimized: getToggle('pref-screenReaderOptimized'),
+          wcagLevel: getSelect('pref-wcagLevel'),
+          semanticStructure: getToggle('pref-semanticStructure'),
+          ariaEnhanced: getToggle('pref-ariaEnhanced'),
+          skipLinks: getToggle('pref-skipLinks'),
+        },
+      };
+    }
+
+    // -- Save preferences --
+    document.getElementById('prefs-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const saveBtn = document.getElementById('save-btn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      const preferences = collectPreferences();
+
+      try {
+        const resp = await apiCall('/preferences', {
+          method: 'PUT',
+          body: JSON.stringify({ preferences }),
+        });
+
+        if (resp && resp.ok) {
+          const data = await resp.json();
+          currentPreferences = data.preferences;
+
+          const alert = document.getElementById('save-alert');
+          alert.classList.remove('hidden');
+          alert.focus();
+          announce('Preferences saved successfully.');
+          setTimeout(() => alert.classList.add('hidden'), 5000);
+        }
+      } catch (err) {
+        console.error('Failed to save preferences:', err);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save Preferences';
+      }
+    });
+
+    // -- Copy buttons --
+    document.getElementById('copy-hash-btn').addEventListener('click', async () => {
+      const hash = document.getElementById('user-hash').textContent;
+      try {
+        await navigator.clipboard.writeText(hash);
+        document.getElementById('copy-hash-btn').textContent = 'Copied!';
+        announce('Private identifier copied to clipboard.');
+        setTimeout(() => {
+          document.getElementById('copy-hash-btn').textContent = 'Copy my private identifier';
+        }, 2000);
+      } catch (err) {
+        announce('Failed to copy. Please select the text manually.');
+      }
+    });
+
+    document.getElementById('copy-url-btn').addEventListener('click', () => {
+      const hash = document.getElementById('user-hash').textContent;
+      const url = `${window.location.origin}/api/v1/lookup/${hash}`;
+      window.open(url, '_blank');
+    });
+
+    // -- Logout --
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await fetch('/api/v1/auth/logout', { method: 'POST' });
+      window.location.href = '/';
+    });
+
+    // -- Initialize --
+    loadDashboard();
+  </script>
+</body>
+</html>

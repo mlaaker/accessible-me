@@ -1,0 +1,28 @@
+{
+  "name": "accessible-me",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "accessible-me-db",
+      "database_id": "3f7b97e7-90af-4ebc-94be-dd82feda41c7"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE_KV",
+      "id": "43c502d4ecff47e482203a12b69b3087"
+    }
+  ],
+  "vars": {
+    "MAGIC_LINK_BASE_URL": "https://a11ytoken.com"
+  }
+  // Secrets (set via `wrangler secret put`):
+  // JWT_SECRET
+  // RESEND_API_KEY (optional, for production email sending)
+}

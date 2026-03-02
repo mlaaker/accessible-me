@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Accessibility Token</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CEW13D1C3S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CEW13D1C3S');
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <a href="/" class="logo" aria-label="Accessibility Token home"><img src="/assets/a11ytoken-logo.svg" alt="" width="40" height="40" style="vertical-align:middle; margin-right:8px;">Accessibility Token</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" style="max-width:480px;">
+
+      <div style="text-align:center; padding-top:48px; margin-bottom:32px;">
+        <h1 style="font-size:1.75rem; margin-bottom:8px;">Sign In</h1>
+        <p class="text-muted">Enter your email and we'll send you a magic link. No password needed.</p>
+      </div>
+
+      <!-- Error messages from redirect -->
+      <div id="error-alert" class="alert alert-error hidden" role="alert" tabindex="-1"></div>
+
+      <!-- Email Form -->
+      <div id="form-section" class="card">
+        <form id="magic-link-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+              autocomplete="email"
+              aria-describedby="email-help"
+            >
+            <small id="email-help" class="text-muted" style="display:block;margin-top:4px;">
+              We'll never share your email. It's hashed with BLAKE3 for privacy.
+            </small>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="submit-btn">
+            Send Magic Link
+          </button>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div id="success-section" class="hidden">
+        <div class="alert alert-success" role="status">
+          <strong>Check your inbox!</strong><br>
+          We've sent a sign-in link to <strong id="sent-email"></strong>.
+          Click the link in the email to access your dashboard.
+        </div>
+        <p class="text-muted text-center mt-16" style="font-size:0.875rem;">
+          The link expires in 15 minutes. Didn't receive it?
+          <button id="resend-btn" class="btn-outline btn" style="padding:4px 8px; font-size:0.8125rem; margin-left:4px;">
+            Resend
+          </button>
+        </p>
+
+        <!-- Dev mode: show link directly -->
+        <div id="dev-link-section" class="hidden mt-24">
+          <div class="alert alert-info">
+            <strong>Development Mode</strong><br>
+            No email service configured. Use this link to sign in:<br>
+            <a id="dev-link" href="#" style="word-break:break-all;"></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Accessibility Token — Making the web accessible for everyone.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Handle redirect errors from verify endpoint
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get('error');
+    if (error) {
+      const alertEl = document.getElementById('error-alert');
+      const messages = {
+        invalid_token: 'That sign-in link is invalid or has already been used. Please request a new one.',
+        expired_token: 'That sign-in link has expired. Please request a new one.',
+        user_not_found: 'We could not find your account. Please try signing in again.',
+      };
+      alertEl.textContent = messages[error] || 'Something went wrong. Please try again.';
+      alertEl.classList.remove('hidden');
+      alertEl.focus();
+    }
+
+    // Magic link form submission
+    const form = document.getElementById('magic-link-form');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const emailInput = document.getElementById('email');
+      const email = emailInput.value.trim();
+      if (!email) {
+        const alertEl = document.getElementById('error-alert');
+        alertEl.textContent = 'Please enter your email address.';
+        alertEl.classList.remove('hidden');
+        alertEl.focus();
+        return;
+      }
+      if (!emailInput.validity.valid) {
+        const alertEl = document.getElementById('error-alert');
+        alertEl.textContent = 'Please enter a valid email address.';
+        alertEl.classList.remove('hidden');
+        alertEl.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const resp = await fetch('/api/v1/auth/magic-link', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+
+        const data = await resp.json();
+
+        if (resp.ok) {
+          // Show success state
+          document.getElementById('form-section').classList.add('hidden');
+          document.getElementById('success-section').classList.remove('hidden');
+          document.getElementById('sent-email').textContent = email;
+
+          // Dev mode: show the magic link directly
+          if (data.dev_verify_url) {
+            document.getElementById('dev-link-section').classList.remove('hidden');
+            const linkEl = document.getElementById('dev-link');
+            linkEl.href = data.dev_verify_url;
+            linkEl.textContent = data.dev_verify_url;
+          }
+        } else {
+          const alertEl = document.getElementById('error-alert');
+          alertEl.textContent = data.error || 'Something went wrong.';
+          alertEl.classList.remove('hidden');
+          alertEl.focus();
+        }
+      } catch (err) {
+        const alertEl = document.getElementById('error-alert');
+        alertEl.textContent = 'Network error. Please check your connection and try again.';
+        alertEl.classList.remove('hidden');
+        alertEl.focus();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Magic Link';
+      }
+    });
+
+    // Resend button
+    document.getElementById('resend-btn').addEventListener('click', () => {
+      document.getElementById('success-section').classList.add('hidden');
+      document.getElementById('form-section').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
